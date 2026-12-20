@@ -1,0 +1,3 @@
+/target/
+.DS_Store
+esp_firmware/HomeEnvWeb/secrets.h

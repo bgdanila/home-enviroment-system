@@ -40,3 +40,8 @@ panic-probe = { version = "1.0.0", features = ["print-defmt"] }
 mipidsi = "0.9"
 embedded-graphics = "0.8"
 embedded-hal = "1.0"
+embedded-hal-nb = "1.0"
+embedded-io = "0.6"
+nb = "1.1"
+
+bme280 = { version = "0.5.1", default-features = false, features = ["sync", "with_defmt"] }
