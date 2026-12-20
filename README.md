@@ -13,9 +13,10 @@ An IoT station that monitors a room and lets several users watch and control it 
 
 | Part | Folder | Language |
 |---|---|---|
-| STM32 firmware | `src/main.rs` | Rust (Embassy) |
-| ESP8266 gateway | `esp_firmware/HomeEnvWeb/` | Arduino C++ |
-| Mobile / web app | `app/` | Flutter (Dart) |
+| STM32 firmware | `project/src/main.rs` | Rust (Embassy) |
+| ESP8266 gateway | `project/esp_firmware/HomeEnvWeb/` | Arduino C++ |
+| Mobile / web app | `project/app/` | Flutter (Dart) |
+| Presentation | `project/presentation/` | PPT, schematic, screenshots |
 
 ## Features
 
@@ -56,19 +57,20 @@ The NodeMCU is powered from its own USB. Both boards use 3.3 V logic.
 ### 1. STM32 firmware
 Requirements: Rust, `rustup target add thumbv8m.main-none-eabihf`, and `cargo install probe-rs-tools`.
 ```bash
+cd project
 cargo run --release
 ```
 
 ### 2. ESP8266 gateway
 1. Arduino IDE → Boards Manager: install **esp8266 by ESP8266 Community**.
 2. Library Manager: install **WebSockets** by Markus Sattler.
-3. Copy `esp_firmware/HomeEnvWeb/secrets.example.h` to `secrets.h` and set the Wi-Fi password. `secrets.h` is git-ignored.
+3. Copy `project/esp_firmware/HomeEnvWeb/secrets.example.h` to `secrets.h` and set the Wi-Fi password. `secrets.h` is git-ignored.
 4. Board **NodeMCU 1.0 (ESP-12E Module)**, then Upload.
 
 ### 3. Flutter app
 Requirements: Flutter 3.38 or newer.
 ```bash
-cd app
+cd project/app
 flutter pub get
 flutter run            # phone connected by USB, or pick a device
 flutter build apk      # Android installable APK
